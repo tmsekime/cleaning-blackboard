@@ -1,0 +1,251 @@
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-dark: #0f172a;
+    --ui-overlay: rgba(15, 23, 42, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-light: #f8fafc;
+    
+    /* Blackboard specific */
+    --bb-green: #1e3a2f;
+    --bb-border: #4a3728;
+    --chalk-white: #f1f5f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow: hidden; /* 防止スクロール */
+    height: 100vh;
+    width: 100vw;
+}
+
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* カメラレイヤー */
+.camera-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#camera-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 黒板レイヤー */
+.draggable-wrapper {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    z-index: 10;
+    cursor: move;
+    touch-action: none;
+}
+
+.blackboard-container {
+    width: 280px;
+    height: 180px;
+    background-color: var(--bb-border);
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    position: relative;
+    border: 2px solid #5d4037;
+}
+
+.blackboard-surface {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bb-green);
+    background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 100%);
+    border-radius: 2px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.blackboard-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.field-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: calc(50% - 4px);
+}
+
+.field-item.full-width {
+    width: 100%;
+}
+
+.label {
+    font-size: 14px;
+    font-weight: bold;
+    color: rgba(255,255,255,0.8);
+    white-space: nowrap;
+}
+
+.blackboard-content input, 
+.blackboard-content select {
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px dashed var(--chalk-white);
+    color: var(--chalk-white);
+    font-size: 18px;
+    font-weight: 700;
+    width: 100%;
+    padding: 2px 4px;
+    outline: none;
+}
+
+.blackboard-content input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+
+.resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.3) 50%);
+}
+
+/* UIパネル */
+.ui-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--ui-overlay);
+    backdrop-filter: blur(12px);
+    z-index: 20;
+    padding: 24px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.capture-section {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 20px 48px;
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    user-select: none;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+    background: var(--primary-hover);
+}
+
+.controls-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1;
+    margin-left: 24px;
+}
+
+.zoom-controls input {
+    flex-grow: 1;
+}
+
+/* 通知 */
+#toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    z-index: 100;
+    transition: all 0.3s;
+}
+
+.toast-hidden {
+    opacity: 0;
+    top: -50px !important;
+}
+
+/* 撮影フラッシュ */
+.flash-effect {
+    animation: flash-animation 0.4s ease-out;
+}
+
+@keyframes flash-animation {
+    0% { background: white; opacity: 1; }
+    100% { background: transparent; opacity: 0; }
+}
+
+@media (max-width: 600px) {
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+}

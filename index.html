@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Online Blackboard - 清掃報告用</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Blackboard">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="file-warning"
+        style="display: none; background: #fee2e2; color: #991b1b; padding: 10px; text-align: center; font-size: 12px; z-index: 9999; position: relative;">
+        ⚠️ file:// で開いています。スマホで使うにはサーバーへの配置が必要です。
+    </div>
+    <div class="app-container">
+        <!-- カメラプレビューレイヤー -->
+        <div class="camera-layer">
+            <video id="camera-stream" autoplay playsinline muted></video>
+            <canvas id="capture-canvas" style="display: none;"></canvas>
+        </div>
+
+        <!-- 黒板オーバーレイレイヤー -->
+        <div id="blackboard-wrapper" class="draggable-wrapper">
+            <div id="blackboard" class="blackboard-container">
+                <div class="blackboard-surface">
+                    <div class="blackboard-content">
+                        <div class="field-item">
+                            <span class="label">連番:</span>
+                            <input type="text" id="input-number" placeholder="01" value="01">
+                        </div>
+                        <div class="field-item">
+                            <span class="label">場所:</span>
+                            <input type="text" id="input-location" placeholder="エントランス" value="エントランス">
+                        </div>
+                        <div class="field-item">
+                            <span class="label">状態:</span>
+                            <select id="input-status">
+                                <option value="作業前">作業前</option>
+                                <option value="作業中" selected>作業中</option>
+                                <option value="作業後">作業後</option>
+                            </select>
+                        </div>
+                        <div class="field-item full-width">
+                            <span class="label">現場名:</span>
+                            <input type="text" id="input-site" placeholder="現場A" value="現場A">
+                        </div>
+                    </div>
+                </div>
+                <!-- リサイズハンドル -->
+                <div class="resize-handle"></div>
+            </div>
+        </div>
+
+        <!-- 操作パネル -->
+        <div class="ui-panel">
+            <div class="capture-section">
+                <button id="btn-capture" class="btn-primary">
+                    <span class="icon">📸</span>
+                    <span class="text">撮影して保存</span>
+                </button>
+            </div>
+            <div class="controls-section">
+                <button id="btn-toggle-fullscreen" class="btn-secondary">全画面</button>
+                <button id="btn-toggle-camera" class="btn-secondary">カメラ切替</button>
+                <div class="zoom-controls">
+                    <label>拡大</label>
+                    <input type="range" id="camera-zoom" min="1" max="5" step="0.1" value="1">
+                </div>
+            </div>
+        </div>
+
+        <!-- 状態通知 -->
+        <div id="toast" class="toast-hidden">保存しました</div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
